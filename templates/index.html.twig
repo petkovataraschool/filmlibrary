@@ -1,0 +1,24 @@
+{% extends "base.html.twig" %}
+
+{% block content %}
+    <h1>All Films</h1>
+
+    <table class="table table-striped">
+        <tr>
+            <th>Title</th>
+            <th>Genre</th>
+            <th>Year</th>
+            <th>Director</th>
+            <th>Rating</th>
+        </tr>
+        {% for film in films %}
+        <tr>
+            <td>{{ film.title }}</td>
+            <td>{{ film.genre }}</td>
+            <td>{{ film.release_year }}</td>
+            <td>{{ film.director }}</td>
+            <td>{{ film.rating }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+{% endblock %}
