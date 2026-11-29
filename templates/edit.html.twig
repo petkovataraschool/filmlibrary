@@ -1,0 +1,40 @@
+{% extends "base.html.twig" %}
+
+{% block content %}
+    <h1>Edit Film</h1>
+
+    {% if error %}
+        <div class="alert alert-danger">{{ error }}</div>
+    {% endif %}
+
+    <form method="post" action="edit.php">
+        <input type="hidden" name="id" value="{{ film.id }}">
+
+        <div class="mb-3">
+            <label class="form-label">Title</label>
+            <input type="text" name="title" class="form-control" value="{{ film.title }}" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Genre</label>
+            <input type="text" name="genre" class="form-control" value="{{ film.genre }}" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Release year</label>
+            <input type="number" name="release_year" class="form-control" value="{{ film.release_year }}" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Director</label>
+            <input type="text" name="director" class="form-control" value="{{ film.director }}" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Rating (0-10)</label>
+            <input type="number" step="0.1" name="rating" class="form-control" value="{{ film.rating }}" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea name="description" class="form-control">{{ film.description }}</textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Save changes</button>
+        <a href="index.php" class="btn btn-secondary">Cancel</a>
+    </form>
+{% endblock %}
