@@ -3,6 +3,8 @@
 {% block content %}
     <h1>All Films</h1>
 
+    <a href="add.php" class="btn btn-success mb-3">+ Add film</a>
+
     <table class="table table-striped">
         <tr>
             <th>Title</th>
@@ -10,6 +12,7 @@
             <th>Year</th>
             <th>Director</th>
             <th>Rating</th>
+            <th>Actions</th>
         </tr>
         {% for film in films %}
         <tr>
@@ -18,6 +21,13 @@
             <td>{{ film.release_year }}</td>
             <td>{{ film.director }}</td>
             <td>{{ film.rating }}</td>
+            <td>
+                <a href="edit.php?id={{ film.id }}" class="btn btn-sm btn-primary">Edit</a>
+                <form method="post" action="delete.php" style="display:inline">
+                    <input type="hidden" name="id" value="{{ film.id }}">
+                    <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                </form>
+            </td>
         </tr>
         {% endfor %}
     </table>
