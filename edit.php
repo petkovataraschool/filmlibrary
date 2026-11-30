@@ -1,6 +1,5 @@
 <?php
 require "auth.php";
-require "init.php";
 
 $error = "";
 
