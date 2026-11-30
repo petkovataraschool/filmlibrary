@@ -1,7 +1,5 @@
 <?php
 session_start();
-require "init.php";
-$error = "";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
         check_csrf();
