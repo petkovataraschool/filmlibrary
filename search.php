@@ -1,9 +1,5 @@
 <?php
-require "vendor/autoload.php";
-require "db.php";
-
-$loader = new \Twig\Loader\FilesystemLoader("templates");
-$twig = new \Twig\Environment($loader);
+require "init.php";
 
 $genre = trim(filter_input(INPUT_GET, "genre", FILTER_SANITIZE_SPECIAL_CHARS) ?? "");
 $year = filter_input(INPUT_GET, "year", FILTER_VALIDATE_INT);

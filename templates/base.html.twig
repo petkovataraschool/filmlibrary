@@ -9,9 +9,15 @@
     <nav class="navbar navbar-dark bg-dark mb-4">
         <div class="container">
             <a class="navbar-brand" href="index.php">Film Library</a>
-                        <div>
+                                    <div>
                 <a class="btn btn-outline-light btn-sm" href="index.php">All films</a>
                 <a class="btn btn-outline-light btn-sm" href="search.php">Search</a>
+                {% if username %}
+                    <span class="text-light ms-3">Hi, {{ username }}</span>
+                    <a class="btn btn-warning btn-sm" href="logout.php">Log out</a>
+                {% else %}
+                    <a class="btn btn-light btn-sm" href="login.php">Log in</a>
+                {% endif %}
             </div>
         </div>
     </nav>
