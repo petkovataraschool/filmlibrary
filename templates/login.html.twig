@@ -1,0 +1,27 @@
+{% extends "base.html.twig" %}
+
+{% block content %}
+    <h1>Log in</h1>
+
+    {% if error %}
+        <div class="alert alert-danger">{{ error }}</div>
+    {% endif %}
+
+    <form method="post" action="login.php" style="max-width: 400px">
+        <div class="mb-3">
+            <label class="form-label">Username</label>
+            <input type="text" name="username" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input type="password" name="password" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Captcha: what is {{ num1 }} + {{ num2 }}?</label>
+            <input type="number" name="captcha" class="form-control" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Log in</button>
+    </form>
+
+    <p class="mt-3">No account? <a href="register.php">Register</a></p>
+{% endblock %}
