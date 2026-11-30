@@ -4,6 +4,7 @@ require "init.php";
 $error = "";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
+        check_csrf();
     $username = trim(filter_input(INPUT_POST, "username", FILTER_SANITIZE_SPECIAL_CHARS));
     $password = $_POST["password"] ?? "";
     $captcha = filter_input(INPUT_POST, "captcha", FILTER_VALIDATE_INT);

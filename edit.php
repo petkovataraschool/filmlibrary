@@ -4,6 +4,7 @@ require "auth.php";
 $error = "";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
+        check_csrf();
     $id = filter_input(INPUT_POST, "id", FILTER_VALIDATE_INT);
     $title = trim(filter_input(INPUT_POST, "title", FILTER_SANITIZE_SPECIAL_CHARS));
     $genre = trim(filter_input(INPUT_POST, "genre", FILTER_SANITIZE_SPECIAL_CHARS));
