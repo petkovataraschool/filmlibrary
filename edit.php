@@ -5,14 +5,14 @@ $error = "";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
         check_csrf();
-    $id = filter_input(INPUT_POST, "id", FILTER_VALIDATE_INT);
-    $title = trim(filter_input(INPUT_POST, "title", FILTER_SANITIZE_SPECIAL_CHARS));
-    $genre = trim(filter_input(INPUT_POST, "genre", FILTER_SANITIZE_SPECIAL_CHARS));
+        $id = filter_input(INPUT_POST, "id", FILTER_VALIDATE_INT);
+    $title = trim(strip_tags(filter_input(INPUT_POST, "title", FILTER_UNSAFE_RAW)));
+    $genre = trim(strip_tags(filter_input(INPUT_POST, "genre", FILTER_UNSAFE_RAW)));
     $year = filter_input(INPUT_POST, "release_year", FILTER_VALIDATE_INT);
-    $director = trim(filter_input(INPUT_POST, "director", FILTER_SANITIZE_SPECIAL_CHARS));
+    $director = trim(strip_tags(filter_input(INPUT_POST, "director", FILTER_UNSAFE_RAW)));
     $rating = filter_input(INPUT_POST, "rating", FILTER_VALIDATE_FLOAT);
-    $description = trim(filter_input(INPUT_POST, "description", FILTER_SANITIZE_SPECIAL_CHARS));
-
+    $description = trim(strip_tags(filter_input(INPUT_POST, "description", FILTER_UNSAFE_RAW)));
+    
     if (!$id || $title == "" || $genre == "" || $director == "") {
         $error = "Please fill in all the fields.";
     } elseif ($year === false || $year < 1888 || $year > 2030) {
