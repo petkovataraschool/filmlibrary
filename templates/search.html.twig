@@ -3,6 +3,44 @@
 {% block content %}
     <h1>Search Films</h1>
 
+        <div class="mb-4" style="max-width: 400px">
+        <label class="form-label">Quick title search (live)</label>
+        <input type="text" id="titleSearch" class="form-control" placeholder="Start typing a title..." autocomplete="off">
+        <ul id="suggestions" class="list-group"></ul>
+    </div>
+
+    <script>
+        const box = document.getElementById("titleSearch");
+        const list = document.getElementById("suggestions");
+
+        box.addEventListener("input", function () {
+            const term = box.value.trim();
+            list.innerHTML = "";
+
+            if (term.length < 2) {
+                return;
+            }
+
+            fetch("autocomplete.php?term=" + encodeURIComponent(term))
+                .then(response => response.json())
+                .then(films => {
+                    films.forEach(film => {
+                        const item = document.createElement("li");
+                        item.className = "list-group-item";
+                        item.textContent = film.title + " (" + film.release_year + ")";
+                        list.appendChild(item);
+                    });
+
+                    if (films.length === 0) {
+                        const item = document.createElement("li");
+                        item.className = "list-group-item text-muted";
+                        item.textContent = "No films found";
+                        list.appendChild(item);
+                    }
+                });
+        });
+    </script>
+
     <form method="get" action="search.php" class="row g-3 mb-4">
         <div class="col-md-4">
             <label class="form-label">Genre</label>
